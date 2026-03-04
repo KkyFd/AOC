@@ -21,21 +21,22 @@ fn part1(input: &str) -> i32 {
 }
 
 fn part2(input: &str) -> i32 {
-    let (_, password) = input.lines().fold((50, 0), |(mut dial, mut password), line| {
-        let amount: i32 = line[1..].parse().unwrap();
+    input.lines().map(|line| {
+        let (rotation, amount) = line.split_at(1);
+        (rotation.as_bytes()[0], amount.parse::<i32>().unwrap())
+    }).scan(50, |dial, (rotation, amount)| {
         // 76 = L, 82 = R
-        match line.as_bytes()[0] {
+        match rotation {
             76 => {
-                let percentage = (100 - dial) % 100;
-                password += (percentage + amount) / 100; 
-                dial = (dial - amount).rem_euclid(100);
+                let percentage = (100 - *dial) % 100;
+                let to_sum = (percentage + amount) / 100;
+                *dial = (*dial - amount).rem_euclid(100);
+                Some(to_sum)
             },
-            82 => {password += (dial + amount) / 100; dial = (dial + amount) % 100},
-            _ => ()
+            82 => {let to_sum = (*dial + amount) / 100; *dial = (*dial + amount) % 100; Some(to_sum)},
+            _ => unreachable!()
         }
-        (dial, password)
-    });
-    password
+    }).sum::<i32>()
 }
 
 #[cfg(test)]
