@@ -25,7 +25,7 @@ fn part1(input: &str) -> u64 {
     sum
 }
 
-fn part2(input: &str) -> u64 {
+/* TODO fn part2(input: &str) -> u64 {
     let mut sum = 0;
     for sequence in input.split(",") {
         let (lower_tp, upper_tp) = sequence.split_once('-').unwrap();
@@ -35,15 +35,12 @@ fn part2(input: &str) -> u64 {
 
         for n in lower..=upper {
             let n_string = n.to_string();
-            let split = n_string.len() / 2;
+            let len = n_string.len();
 
-            if n_string[split..] == n_string[..split] {
-                sum += n
-            }
         }
     }
     sum
-}
+} */
 
 #[cfg(test)]
 mod tests {
