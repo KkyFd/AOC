@@ -48,4 +48,10 @@ mod tests {
 
         assert_eq!(part1(input), 1158);
     }
+    #[test]
+    fn yeah2() {
+        let input = include_str!("../../input.txt");
+
+        assert_eq!(part2(input), 6860);        
+    }
 }
