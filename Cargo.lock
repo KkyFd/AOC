@@ -7,7 +7,15 @@ name = "day-01"
 version = "0.1.0"
 
 [[package]]
+name = "day-01_2025"
+version = "0.1.0"
+
+[[package]]
 name = "day-02"
+version = "0.1.0"
+
+[[package]]
+name = "day-02_2025"
 version = "0.1.0"
 
 [[package]]
@@ -43,7 +51,3 @@ checksum = "ba291022dbbd398a455acf126c1e341954079855bc60dfdda641363bd6922569"
 dependencies = [
  "either",
 ]
-
-[[package]]
-name = "rust"
-version = "0.1.0"

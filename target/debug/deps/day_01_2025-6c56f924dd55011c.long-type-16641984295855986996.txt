@@ -1,0 +1,1 @@
+Filter<Scan<Map<std::str::Lines<'_>, {closure@2025\day-01\rust\src\main.rs:9:23: 9:29}>, i32, {closure@2025\day-01\rust\src\main.rs:12:17: 12:43}>, ()>
